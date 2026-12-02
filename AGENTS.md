@@ -27,3 +27,13 @@ This repository patches the proprietary NVIDIA 580.95.05 ARM64 driver installer 
 - Do not copy NVIDIA proprietary source or binary payloads into this repository. The user supplies the installer locally; patch only the intended extracted working copy and keep generated artifacts out of commits.
 - Validate patch application, source context, Linux ARM64 compilation, and scripts on CI/cross-build hosts. QEMU may validate generic ARM64 userspace or kernel behavior only; it does not emulate the proprietary M10 GPU or prove cache-coherency correctness on RK3588.
 - Mark M10/RK3588 operation, GPU visibility, CUDA, and inference as unverified until tested on the actual card and board. Preserve logs and exact kernel/driver/toolchain versions for that bench run.
+
+## Regular upstream and dependency review
+
+This repository adapts upstream kernel/driver fixes and builds against external Linux and NVIDIA interfaces.
+- At the start of work touching an integration, check the authoritative upstream repository, supported development branch, recent commits, tags/releases, changelog, and relevant security advisories.
+- While the integration remains active, repeat this review at least monthly and before releases or major integration milestones. Record the review date, exact upstream refs/versions, relevant changes, and whether each was adopted, deferred, or rejected with a reason.
+- Check for upstream fixes to known local issues, API/ABI changes, compatibility breaks, and security fixes. Do not assume a locally pinned version is current merely because it builds.
+- Compare changes before adopting them. Prefer narrow, reproducible updates or backports over blind merges. Preserve local modifications, patch provenance, hashes, attribution, and license notices.
+- Run the upstream component's applicable tests and this repository's integration tests after updates. Keep version pins when a newer revision is not yet validated, and explain why.
+- Contribute generally useful fixes to the project that owns the defect when appropriate; link the upstream issue, PR, or commit in the local progress/handoff record.
