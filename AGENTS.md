@@ -65,7 +65,7 @@ Applies to forks and to copied/vendored code, submodules, patches, generated cod
 
 ## Project-specific rules
 
-This repository patches the proprietary NVIDIA 580.95.05 ARM64 driver installer for Tesla M10 on RK3588/Orange Pi 5 Plus and prepares CUDA/llama.cpp paths. The README explicitly marks real MI10/M10 hardware execution as unverified.
+This repository patches the proprietary NVIDIA 580.95.05 ARM64 driver installer for a Tesla M10 on RK3588/Orange Pi 5 Plus and prepares CUDA/llama.cpp paths. The README explicitly marks all real Tesla M10/RK3588 hardware execution as unverified; only the stated Linux ARM64 compile has been verified.
 
 - Read `README.md`, patch scripts, credits, and `docs/PROXMOX.md` before modifying kernel-interface patches. Record the exact installer version and SHA-256; reject unexpected inputs rather than applying patches by fuzzy matching.
 - Do not copy NVIDIA proprietary source or binary payloads into this repository. The user supplies the installer locally; patch only the intended extracted working copy and keep generated artifacts out of commits.
